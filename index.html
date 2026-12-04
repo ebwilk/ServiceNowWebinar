@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <!-- Staffbase brand color via ?brand= URL param (sb-brand-url-param) -->
-<script>(function(){try{var b=new URLSearchParams(location.search).get('brand');if(b&&/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/.test(b)){document.documentElement.style.setProperty('--sb-brand',b);}}catch(e){}})();</script>
+<!-- Dashboard variant of gabriellebenak-arch/staffbase-dashboard-demo, ee43a892. -->
+<script src="widget-theme.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="widget-name" content="ServiceNow Inbox">
@@ -11,7 +12,6 @@
     <title>ServiceNow Inbox</title>
     <style>
         :root {
-            color-scheme: only light;
             --primary: var(--sb-brand, #2563eb);
             --success: #10b981;
             --warning: #f59e0b;
@@ -22,6 +22,20 @@
             --bg-gray: #f9fafb;
             --border: #e5e7eb;
             --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --primary: var(--sb-brand, #3b9eff);
+                --success: #34d399;
+                --warning: #fbbf24;
+                --danger: #f87171;
+                --text: #f3f4f6;
+                --text-light: #9ca3af;
+                --bg: #1f2937;
+                --bg-gray: #111827;
+                --border: #374151;
+                --shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            }
         }
 
         * { box-sizing: border-box; }
@@ -174,7 +188,7 @@
             padding: 16px 0; border-bottom: 1px solid var(--border); cursor: pointer;
         }
         .ticket-item:last-child { border-bottom: none; }
-        .ticket-item:hover { background: var(--bg-gray); margin: 0 -20px; padding-left: 20px; padding-right: 20px; }
+        .ticket-item:hover { background: var(--bg-gray); }
 
         .ticket-header { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }
         .t-id { font-weight: 700; font-size: 14px; color: var(--text); }
@@ -262,6 +276,102 @@
         .chevron { transition: transform 0.2s; }
         .chevron.up { transform: rotate(180deg); }
     </style>
+<style>
+:root, html {
+  --primary: var(--sb-brand, #2f5d4a) !important;
+
+  --success: var(--sb-brand, #2f5d4a) !important;
+  --text: #2b2f33 !important;
+  --text-light: #5c6660 !important;
+  --bg: transparent !important;
+  --bg-gray: rgba(255,255,255,0.40) !important;
+  --border: rgba(96,112,124,0.16) !important;
+  --shadow: 0 10px 26px rgba(28,40,50,0.08) !important;
+  color-scheme: light !important;
+}
+html, body { background: transparent !important; padding: 0 !important; color: #2b2f33 !important; }
+.plugin-window {
+  max-width: none !important;
+  min-height: 0 !important;
+  background: rgba(255,255,255,0.38) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  backdrop-filter: blur(28px) saturate(170%);
+  border: 0 !important;
+  border-radius: 20px !important;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.55), 0 12px 30px rgba(28,40,50,0.08) !important;
+}
+.title-group h1 { font-size: 18px !important; font-weight: 700 !important; color: #2b2f33 !important; }
+.cw-header { padding: 16px 18px 0 18px !important; }
+.cw-list { padding: 0 8px !important; }
+.ticket-item { padding: 12px 10px !important; border-radius: 8px; border-bottom: 1px solid rgba(96,112,124,0.14) !important; }
+.ticket-item:hover { background: rgba(255,255,255,0.45) !important; }
+.t-id { font-size: 13px !important; }
+.t-title { font-size: 13px !important; }
+.t-meta, .t-footer { font-size: 12px !important; }
+.t-badge {
+  background: rgba(255,255,255,0.46) !important;
+  border: 0 !important;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.55) !important;
+  color: #5c6660 !important;
+}
+.cw-input, .view-select, input, select {
+  background: rgba(255,255,255,0.42) !important;
+  border: 0 !important;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.55) !important;
+  color: #2b2f33 !important;
+}
+.cw-context-menu, .cw-overlay {
+  background: rgba(248,250,250,0.96) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  backdrop-filter: blur(28px) saturate(170%);
+}
+.cw-btn-submit { background: var(--sb-brand, #2f5d4a) !important; }
+.t-footer .by-name, .cw-text-btn { color: var(--sb-brand, #2f5d4a) !important; }
+</style>
+
+
+
+<style>
+html[data-theme="dark"] {
+  color-scheme: dark !important;
+  --primary: var(--sb-brand, #2f5d4a) !important;
+
+  --success: var(--sb-brand, #2f5d4a) !important;
+  --money: var(--sb-brand, #2f5d4a) !important;
+  --text: #e8ecea !important;
+  --text-light: #9aa5ab !important;
+  --bg: transparent !important;
+  --bg-gray: rgba(255,255,255,0.06) !important;
+  --border: rgba(255,255,255,0.12) !important;
+  --icon-bg: color-mix(in srgb, var(--sb-brand, #2f5d4a) 16%, transparent) !important;
+  --badge-bg: color-mix(in srgb, var(--sb-brand, #2f5d4a) 18%, transparent) !important;
+  --badge-text: var(--sb-brand-ink, #2f5d4a) !important;
+  --shadow: 0 18px 44px rgba(0,0,0,0.40) !important;
+}
+html[data-theme="dark"], html[data-theme="dark"] body { background: transparent !important; color: #e8ecea !important; }
+html[data-theme="dark"] h1, html[data-theme="dark"] h2, html[data-theme="dark"] h3 { color: #e8ecea !important; }
+</style>
+
+<style>
+html[data-theme="dark"] .plugin-window {
+  background: rgba(255,255,255,0.085) !important;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.10), 0 18px 44px rgba(0,0,0,0.40), inset 0 1px 0 rgba(255,255,255,0.10) !important;
+}
+html[data-theme="dark"] .ticket-item { border-bottom-color: rgba(255,255,255,0.12) !important; }
+html[data-theme="dark"] .ticket-item:hover { background: rgba(255,255,255,0.06) !important; }
+html[data-theme="dark"] .t-badge,
+html[data-theme="dark"] .cw-input,
+html[data-theme="dark"] .view-select,
+html[data-theme="dark"] input,
+html[data-theme="dark"] select {
+  background: rgba(255,255,255,0.07) !important;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.12) !important;
+  color: #e8ecea !important;
+}
+html[data-theme="dark"] .cw-context-menu,
+html[data-theme="dark"] .cw-overlay { background: #1b2126 !important; }
+</style>
+<link rel="stylesheet" href="widget-theme.css">
 </head>
 <body>
 
@@ -433,27 +543,59 @@
     </div>
 
     <script>
-        // --- Language detection ---
-        const LANG = (() => {
-            const l = navigator.language || '';
-            if (l.startsWith('de')) return 'de';
-            if (l.startsWith('fr')) return 'fr';
-            if (l.startsWith('es')) return 'es';
-            if (l.startsWith('ja')) return 'ja';
-            if (l === 'en-GB')      return 'en-GB';
-            return 'en-US';
-        })();
-        document.documentElement.lang = LANG;
-
-        const LOCALE = {
-            'de': 'de-DE', 'fr': 'fr-FR', 'es': 'es-ES',
-            'ja': 'ja-JP', 'en-GB': 'en-GB', 'en-US': 'en-US'
-        }[LANG];
+        const LOCALE = document.documentElement.lang;
+        const LANG = LOCALE.startsWith('en') ? (LOCALE === 'en-GB' ? 'en-GB' : 'en-US') : LOCALE.split('-')[0];
         const HOUR12 = LANG === 'en-GB' || LANG === 'en-US';
-        const LANG_SUFFIX = { 'de': 'De', 'fr': 'Fr', 'es': 'Es', 'ja': 'Ja', 'en-GB': '', 'en-US': '' };
+        const LANG_SUFFIX = { 'de': 'De', 'fr': 'Fr', 'es': 'Es', 'nl': 'Nl', 'ja': 'Ja', 'en-GB': '', 'en-US': '' };
 
         // --- Translations ---
         const T = {
+            nl: {
+                inboxLabel: "ServiceNow",
+                myItems: "Mijn meldingen",
+                myTasks: "Mijn taken",
+                searchPlaceholder: "Zoeken ...",
+                filtersLabel: "Filters",
+                showClosed: "Gesloten meldingen tonen",
+                sortUpdateNew: "Bijgewerkt (nieuwste eerst)",
+                sortUpdateOld: "Bijgewerkt (oudste eerst)",
+                sortCreateNew: "Aangemaakt (nieuwste eerst)",
+                sortPrioHigh: "Prioriteit (hoogste eerst)",
+                sortPrioLow: "Prioriteit (laagste eerst)",
+                typesLabel: "Typen",
+                typeSearchPlaceholder: "Zoeken...",
+                typeIncident: "Incident",
+                typeProblem: "Probleem",
+                typeCatalogTask: "Catalogustaak",
+                typeChangeRequest: "Wijzigingsverzoek",
+                typeRequest: "Aanvraag",
+                clearAll: "Alles wissen",
+                apply: "Toepassen",
+                refresh: "Vernieuwen",
+                newTicket: "Nieuwe melding",
+                prioCritical: "1 - Kritiek",
+                prioHigh: "2 - Hoog",
+                prioModerate: "3 - Gemiddeld",
+                prioLow: "4 - Laag",
+                prioPlanning: "5 - Planning",
+                stateInProgress: "In behandeling",
+                stateOnHold: "In de wacht",
+                stateNew: "Nieuw",
+                stateOpen: "Open",
+                updatedLabel: "Bijgewerkt:",
+                openedByTpl: "Geopend: ${date} door ${name}",
+                noItems: "Geen meldingen gevonden",
+                refreshing: "Vernieuwen ...",
+                notifTitle: "Meldingen",
+                noNotifTitle: "Geen nieuwe meldingen",
+                noNotifDesc: "Nieuwe meldingen worden hier weergegeven.",
+                newTicketTitle: "Nieuwe melding",
+                shortDescription: "Korte omschrijving",
+                shortDescPlaceholder: "Bijv. de printer werkt niet",
+                priorityLabel: "Prioriteit",
+                typeLabel: "Type",
+                submit: "Verzenden"
+            },
             de: {
                 inboxLabel: "ServiceNow",
                 myItems: "Meine Vorgänge",
@@ -768,6 +910,7 @@
                 id: 'INC0010244', type: 'Incident', prio: 2, prioLabel: '2 - High', state: 'New',
                 title: 'Handheld scanner at dock 4 does not power on',
                 titleDe: 'Handscanner an Dock 4 lässt sich nicht einschalten',
+                titleNl: 'Handscanner bij dock 4 gaat niet aan',
                 titleFr: "Le scanner portable du quai 4 ne s'allume pas",
                 titleEs: 'El escáner de mano del muelle 4 no enciende',
                 titleJa: 'ドック4のハンディスキャナーの電源が入らない',
@@ -777,6 +920,7 @@
                 id: 'INC0001990', type: 'Incident', prio: 5, prioLabel: '5 - Planning', state: 'On Hold',
                 title: 'Replacement charging dock for handheld scanners',
                 titleDe: 'Ersatz-Ladestation für Handscanner',
+                titleNl: 'Vervangend laadstation voor handscanners',
                 titleFr: 'Station de charge de remplacement pour scanners portables',
                 titleEs: 'Base de carga de repuesto para escáneres de mano',
                 titleJa: 'ハンディスキャナー用充電ドックの交換',
@@ -786,6 +930,7 @@
                 id: 'INC0000059', type: 'Incident', prio: 3, prioLabel: '3 - Moderate', state: 'In Progress',
                 title: 'Wi-Fi keeps dropping in the back of the warehouse',
                 titleDe: 'WLAN bricht im hinteren Lagerbereich ständig ab',
+                titleNl: 'Wifi valt steeds weg achter in het magazijn',
                 titleFr: "Le Wi-Fi se coupe sans cesse au fond de l'entrepôt",
                 titleEs: 'El wifi se corta continuamente al fondo del almacén',
                 titleJa: '倉庫の奥でWi-Fiが頻繁に切れる',
@@ -795,6 +940,7 @@
                 id: 'TASK0022395', type: 'Incident Task', prio: 2, prioLabel: '2 - High', state: 'Open',
                 title: 'Swap the dock 4 scanner with a loaner device',
                 titleDe: 'Scanner an Dock 4 gegen ein Leihgerät austauschen',
+                titleNl: 'Scanner bij dock 4 vervangen door een leentoestel',
                 titleFr: 'Remplacer le scanner du quai 4 par un appareil de prêt',
                 titleEs: 'Sustituir el escáner del muelle 4 por un equipo de préstamo',
                 titleJa: 'ドック4のスキャナーを貸出機と交換する',
@@ -805,6 +951,7 @@
                 id: 'INC0000088', type: 'Incident', prio: 4, prioLabel: '4 - Low', state: 'New',
                 title: 'Label printer jamming at packing station 2',
                 titleDe: 'Etikettendrucker an Packstation 2 hat Papierstau',
+                titleNl: 'Labelprinter bij inpakstation 2 loopt vast',
                 titleFr: "L'imprimante d'étiquettes du poste d'emballage 2 se bloque",
                 titleEs: 'La impresora de etiquetas de la estación de embalaje 2 se atasca',
                 titleJa: '梱包ステーション2のラベルプリンターで紙詰まり',
@@ -814,6 +961,7 @@
                 id: 'INC0000092', type: 'Incident', prio: 3, prioLabel: '3 - Moderate', state: 'New',
                 title: "Can't log in to the shift scheduling app",
                 titleDe: 'Anmeldung in der Schichtplanungs-App nicht möglich',
+                titleNl: 'Kan niet inloggen in de roosterapp',
                 titleFr: "Impossible de se connecter à l'application de planification des équipes",
                 titleEs: 'No puedo iniciar sesión en la app de turnos',
                 titleJa: 'シフト管理アプリにログインできない',
@@ -841,20 +989,6 @@
         });
         function formatDate(isoStr) {
             return dateFormatter.format(new Date(isoStr));
-        }
-
-        // --- Branding ---
-        function applySBBrand() {
-            var sb = getComputedStyle(document.documentElement).getPropertyValue('--sb-brand').trim();
-            if (sb) {
-                document.documentElement.style.setProperty('--primary', sb);
-                return;
-            }
-            try {
-                sb = window.parent.getComputedStyle(window.parent.document.documentElement)
-                        .getPropertyValue('--sb-brand').trim();
-                if (sb) document.documentElement.style.setProperty('--primary', sb);
-            } catch (e) { /* cross-origin, ignore */ }
         }
 
         // --- Translations to static HTML ---
@@ -1066,7 +1200,6 @@
 
         // --- Init ---
         function init() {
-            applySBBrand();
             applyTranslations();
             renderList();
         }
@@ -1077,7 +1210,6 @@
             init();
         }
     </script>
-<!-- Widget usage counter — see CLAUDE.md -->
-<script>(function(){try{if(location.search.indexOf('preview=1')!==-1)return;var n=location.pathname.split('/').pop();if(!n||n==='index.html')return;var url='https://widget-counter.klauejohann.workers.dev/bump/'+encodeURIComponent(n);if(navigator.sendBeacon)navigator.sendBeacon(url);else fetch(url,{method:'POST',keepalive:true}).catch(function(){});var k='widgetCounts',c=JSON.parse(localStorage.getItem(k)||'{}');c[n]=(c[n]||0)+1;localStorage.setItem(k,JSON.stringify(c));}catch(e){}})();</script>
+
 </body>
 </html>
